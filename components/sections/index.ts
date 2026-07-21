@@ -1,0 +1,10 @@
+export { Hero } from "@/components/sections/Hero";
+export { About } from "@/components/sections/About";
+export { Services } from "@/components/sections/Services";
+export { WhyChooseUs } from "@/components/sections/WhyChooseUs";
+export { Barbers } from "@/components/sections/Barbers";
+export { Gallery } from "@/components/sections/Gallery";
+export { Testimonials } from "@/components/sections/Testimonials";
+export { Pricing } from "@/components/sections/Pricing";
+export { FAQ } from "@/components/sections/FAQ";
+export { BookingCTA } from "@/components/sections/BookingCTA";

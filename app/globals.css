@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    text-rendering: optimizeLegibility;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "ss01", "cv01";
+  }
+
+  /* Fraunces looks best with a slightly looser optical setting for display. */
+  .font-display {
+    font-optical-sizing: auto;
+    font-variation-settings: "SOFT" 50, "WONK" 0;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+
+  p { text-wrap: pretty; }
+
+  /* Accessible focus ring across interactive elements. */
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-background;
+  }
+
+  ::selection {
+    @apply bg-accent/30 text-foreground;
+  }
+
+  /* Refined custom scrollbar tuned to the palette. */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: #0F0F0F; }
+  ::-webkit-scrollbar-thumb {
+    background: #2B2823;
+    border: 2px solid #0F0F0F;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: #4a4339; }
+}
+
+@layer components {
+  /* Fine gold hairline rule used to separate editorial sections. */
+  .gold-rule {
+    @apply h-px w-full bg-gradient-to-r from-transparent via-accent/40 to-transparent;
+  }
+
+  /* Glass surface for the navbar and overlays. */
+  .glass {
+    background: linear-gradient(
+      to bottom,
+      rgba(15, 15, 15, 0.72),
+      rgba(15, 15, 15, 0.55)
+    );
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+  }
+
+  /* Subtle inner top highlight that makes cards feel lit from above. */
+  .card-surface {
+    @apply border border-border bg-card shadow-card;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(243, 236, 222, 0.025),
+      transparent 40%
+    );
+  }
+
+  /* Small-caps editorial label. */
+  .eyebrow {
+    @apply inline-flex items-center gap-2.5 text-[0.7rem] font-semibold uppercase tracking-[0.32em] text-accent;
+  }
+}
+
+@layer utilities {
+  /* Film-grain overlay. Apply to a full-bleed, pointer-events-none layer. */
+  .grain-overlay {
+    background-image: theme("backgroundImage.grain");
+    background-size: 160px 160px;
+    mix-blend-mode: overlay;
+    opacity: 0.06;
+  }
+
+  /* Gradient text for premium accents. */
+  .text-gold-gradient {
+    @apply bg-gradient-to-br from-[#E4C98A] via-accent to-[#8B7544] bg-clip-text text-transparent;
+  }
+
+  /* Inset gold ring on hover for framed media. */
+  .frame-hover {
+    @apply transition-all duration-500 ease-out;
+  }
+  .frame-hover:hover {
+    box-shadow:
+      0 0 0 1px rgba(194, 161, 101, 0.5),
+      0 30px 60px -20px rgba(0, 0, 0, 0.8);
+  }
+
+  /* Respect users who prefer reduced motion. */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
